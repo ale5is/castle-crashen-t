@@ -1,4 +1,5 @@
 ﻿using UnityEngine;
+using UnityEngine.UI;
 
 public class Controles : MonoBehaviour
 {
@@ -6,9 +7,19 @@ public class Controles : MonoBehaviour
     public Rigidbody2D rb;
     public Animator anim;
 
+    [Header("UI")]
+    public Slider vidaSlider;
+
+    [Header("Hitbox arma")]
+    public Collider2D armaCollider;
+
     [Header("Movimiento")]
     public float moveSpeed = 5f;
     public float jumpForce = 10f;
+
+    [Header("Vida")]
+    public int vida = 5;
+    public float invulnerableTime = 1.5f;
 
     [Header("Carril (profundidad)")]
     public float minY = -2f;
@@ -17,49 +28,67 @@ public class Controles : MonoBehaviour
     float inputX;
     float inputY;
 
+    float invulTimer;
+
     public bool suelo;
     public bool caminar;
     public bool atacar;
     public bool saltar;
+    public bool dañado;
+
     public Collider2D Psalto;
 
     void Awake()
     {
         if (!rb) rb = GetComponent<Rigidbody2D>();
         if (!anim) anim = GetComponent<Animator>();
+
+        if (armaCollider)
+            armaCollider.enabled = false;
+
+        // inicializar slider
+        if (vidaSlider)
+        {
+            vidaSlider.maxValue = vida;
+            vidaSlider.value = vida;
+        }
     }
 
     void Update()
     {
-        InputMove();
-        InputJump();
-        InputAttack();
-        
+        invulTimer -= Time.deltaTime;
+
+        if (!dañado)
+        {
+            InputMove();
+            InputJump();
+            InputAttack();
+        }
+
         Animate();
     }
 
     void FixedUpdate()
     {
         Move();
-        ClampLane();
     }
 
     // =========================
     // INPUT
     // =========================
+
     void InputMove()
     {
         inputX = Input.GetAxisRaw("Horizontal");
         inputY = Input.GetAxisRaw("Vertical");
 
-        // Flip personaje
         if (inputX != 0)
             transform.localScale = new Vector3(inputX > 0 ? -1 : 1, 1, 1);
     }
 
     void InputJump()
     {
-        if (Input.GetKeyDown(KeyCode.Space) && suelo)
+        if (Input.GetKey(KeyCode.Space) && suelo)
             Jump();
     }
 
@@ -72,16 +101,21 @@ public class Controles : MonoBehaviour
     // =========================
     // MOVIMIENTO
     // =========================
+
     void Move()
     {
+        if (dañado)
+        {
+            rb.velocity = Vector2.zero;
+            return;
+        }
+
         if (saltar)
         {
-            // en el aire solo X
             rb.velocity = new Vector2(inputX * moveSpeed, rb.velocity.y);
         }
         else
         {
-            // movimiento beat em up (X + Y profundidad)
             rb.velocity = new Vector2(inputX * moveSpeed, inputY * moveSpeed);
         }
     }
@@ -90,16 +124,65 @@ public class Controles : MonoBehaviour
     {
         suelo = false;
         saltar = true;
+
         Psalto.isTrigger = false;
         rb.gravityScale = 2;
-        // reset velocidad vertical
+
         rb.velocity = new Vector2(rb.velocity.x, 0);
 
-        // impulso
         rb.AddForce(Vector2.up * jumpForce, ForceMode2D.Impulse);
     }
 
-    
+    // =========================
+    // RECIBIR DAÑO
+    // =========================
+
+    void OnTriggerEnter2D(Collider2D col)
+    {
+        if (col.CompareTag("enemigo"))
+        {
+            RecibirDaño(1);
+        }
+    }
+
+    void RecibirDaño(int daño)
+    {
+        if (invulTimer > 0) return;
+
+        vida -= daño;
+        invulTimer = invulnerableTime;
+
+        dañado = true;
+
+        // actualizar barra
+        if (vidaSlider)
+            vidaSlider.value = vida;
+
+        Invoke(nameof(FinDaño), 1f);
+
+        if (vida <= 0)
+        {
+            Morir();
+        }
+    }
+
+    void Morir()
+    {
+        Debug.Log("Jugador muerto");
+    }
+
+    // =========================
+    // FIN DAÑO
+    // =========================
+
+    public void FinDaño()
+    {
+        dañado = false;
+    }
+
+    // =========================
+    // COLISIONES
+    // =========================
 
     void OnCollisionEnter2D(Collision2D col)
     {
@@ -107,24 +190,16 @@ public class Controles : MonoBehaviour
         {
             suelo = true;
             saltar = false;
+
             rb.gravityScale = 0;
             Psalto.isTrigger = true;
         }
     }
 
     // =========================
-    // LIMITAR PROFUNDIDAD
-    // =========================
-    void ClampLane()
-    {
-        Vector3 pos = transform.position;
-        pos.y = Mathf.Clamp(pos.y, minY, maxY);
-        transform.position = pos;
-    }
-
-    // =========================
     // ANIMACIONES
     // =========================
+
     void Animate()
     {
         caminar = Mathf.Abs(inputX) > 0 || Mathf.Abs(inputY) > 0;
@@ -132,11 +207,28 @@ public class Controles : MonoBehaviour
         anim.SetBool("caminar", caminar);
         anim.SetBool("atacar", atacar);
         anim.SetBool("saltar", saltar);
+        anim.SetBool("dañado", dañado);
     }
 
-    // Llamar desde Animation Event
+    // =========================
+    // ATAQUE
+    // =========================
+
     public void offAttack()
     {
         atacar = false;
+        DisableHitbox();
+    }
+
+    public void EnableHitbox()
+    {
+        if (armaCollider)
+            armaCollider.enabled = true;
+    }
+
+    public void DisableHitbox()
+    {
+        if (armaCollider)
+            armaCollider.enabled = false;
     }
 }
