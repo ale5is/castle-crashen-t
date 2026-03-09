@@ -10,6 +10,9 @@ public class Controles : MonoBehaviour
     [Header("UI")]
     public Slider vidaSlider;
 
+    [Header("Canvas Muerte")]
+    public GameObject canvasMuerte;
+
     [Header("Hitbox arma")]
     public Collider2D armaCollider;
 
@@ -52,6 +55,10 @@ public class Controles : MonoBehaviour
             vidaSlider.maxValue = vida;
             vidaSlider.value = vida;
         }
+
+        // canvas muerte desactivado al inicio
+        if (canvasMuerte)
+            canvasMuerte.SetActive(false);
     }
 
     void Update()
@@ -169,6 +176,14 @@ public class Controles : MonoBehaviour
     void Morir()
     {
         Debug.Log("Jugador muerto");
+
+        // activar canvas de muerte
+        if (canvasMuerte)
+            canvasMuerte.SetActive(true);
+
+        // detener jugador
+        rb.velocity = Vector2.zero;
+        this.enabled = false;
     }
 
     // =========================

@@ -435,6 +435,9 @@ AnimatorStateTransition:
   - m_ConditionMode: 1
     m_ConditionEvent: muerto
     m_EventTreshold: 0
+  - m_ConditionMode: 1
+    m_ConditionEvent: "da\xF1o"
+    m_EventTreshold: 0
   m_DstStateMachine: {fileID: 0}
   m_DstState: {fileID: -1886661871251496921}
   m_Solo: 0

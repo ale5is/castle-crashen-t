@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 public class Enemigo : MonoBehaviour
@@ -31,6 +32,9 @@ public class Enemigo : MonoBehaviour
     [Header("Daño")]
     public float invulnerableTime = 0.5f;
 
+    [Header("Escena al morir")]
+    public string escenaACargar = "final";
+
     float invulnerableTimer;
     float attackTimer;
 
@@ -40,7 +44,7 @@ public class Enemigo : MonoBehaviour
     public bool atacar;
     bool caminar;
     bool dañado;
-    bool muerto;
+    public bool muerto;
 
     void Awake()
     {
@@ -62,13 +66,14 @@ public class Enemigo : MonoBehaviour
 
     void Update()
     {
-        if (!player || muerto) return;
+        if (!player || muerto) { anim.SetBool("muerto", muerto); }
 
         attackTimer -= Time.deltaTime;
         invulnerableTimer -= Time.deltaTime;
 
         AIBehaviour();
         Animate();
+        
     }
 
     void FixedUpdate()
@@ -154,7 +159,7 @@ public class Enemigo : MonoBehaviour
         anim.SetBool("caminar", caminar);
         anim.SetBool("atacar", atacar);
         anim.SetBool("daño", dañado);
-        anim.SetBool("muerto", muerto);
+        
     }
 
     // =========================
@@ -189,6 +194,7 @@ public class Enemigo : MonoBehaviour
 
         if (vida <= 0)
         {
+            dañado = true;
             muerto = true;
         }
     }
@@ -230,6 +236,6 @@ public class Enemigo : MonoBehaviour
 
     public void Morir()
     {
-        Destroy(gameObject);
+        SceneManager.LoadScene(escenaACargar);
     }
 }
