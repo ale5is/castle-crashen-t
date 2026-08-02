@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: 7704805e5d85c4642ab33a33c470b6ec
+guid: 09f0ed4bcd24a974184620d9b3e05d10
 TextureImporter:
   internalIDToNameTable: []
   externalObjects: {}
@@ -108,7 +108,91 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
-    sprites: []
+    sprites:
+    - serializedVersion: 2
+      name: SkeletonWithSwordLefttHurt_0
+      rect:
+        serializedVersion: 2
+        x: 9
+        y: 7
+        width: 24
+        height: 29
+      alignment: 9
+      pivot: {x: 0.646, y: 0.0345}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 24b0bf5ee81f20d489c895db0e0a34a6
+      internalID: -1345872308
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SkeletonWithSwordLefttHurt_1
+      rect:
+        serializedVersion: 2
+        x: 56
+        y: 9
+        width: 26
+        height: 29
+      alignment: 9
+      pivot: {x: 0.5969, y: 0.0325}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8cb1f0662673fe94893e3b6f20a4a054
+      internalID: -1510685552
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SkeletonWithSwordLefttHurt_2
+      rect:
+        serializedVersion: 2
+        x: 105
+        y: 10
+        width: 24
+        height: 29
+      alignment: 9
+      pivot: {x: 0.6458, y: 0.0337}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7cd8a0a328f54614fb6adfe4bf19556c
+      internalID: 998275785
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SkeletonWithSwordLefttHurt_3
+      rect:
+        serializedVersion: 2
+        x: 152
+        y: 11
+        width: 26
+        height: 29
+      alignment: 9
+      pivot: {x: 0.5969, y: 0.035}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1f4c143312a020c43a31b9ac5f6a318f
+      internalID: -638791818
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     outline: []
     physicsShape: []
     bones: []
@@ -119,7 +203,12 @@ TextureImporter:
     edges: []
     weights: []
     secondaryTextures: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      SkeletonWithSwordLefttHurt_0: -1345872308
+      SkeletonWithSwordLefttHurt_1: -1510685552
+      SkeletonWithSwordLefttHurt_2: 998275785
+      SkeletonWithSwordLefttHurt_3: -638791818
+      SkeletonWithSwordLefttHurt_4: 1150408933
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
