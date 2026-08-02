@@ -1,0 +1,357 @@
+fileFormatVersion: 2
+guid: 134ceb5b5a2b0254d8779fee0659b49c
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: PossesedLeftDeath_0
+      rect:
+        serializedVersion: 2
+        x: 12
+        y: 6
+        width: 18
+        height: 30
+      alignment: 9
+      pivot: {x: 0.666, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 997edeed240e6d54fb081762792f7022
+      internalID: -1746774141
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PossesedLeftDeath_1
+      rect:
+        serializedVersion: 2
+        x: 58
+        y: 6
+        width: 20
+        height: 30
+      alignment: 9
+      pivot: {x: 0.698, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a6d328d6aaeead840aa38da227cc1967
+      internalID: -1193053798
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PossesedLeftDeath_2
+      rect:
+        serializedVersion: 2
+        x: 105
+        y: 5
+        width: 22
+        height: 26
+      alignment: 9
+      pivot: {x: 0.68, y: 0.038}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: be3d275030c30e7458d028d0c7982975
+      internalID: -600882087
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PossesedLeftDeath_3
+      rect:
+        serializedVersion: 2
+        x: 151
+        y: 5
+        width: 23
+        height: 24
+      alignment: 9
+      pivot: {x: 0.739, y: 0.04}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6eecf19e1e0aa4f439a26c3f47159193
+      internalID: 1952102308
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PossesedLeftDeath_4
+      rect:
+        serializedVersion: 2
+        x: 200
+        y: 5
+        width: 21
+        height: 12
+      alignment: 9
+      pivot: {x: 0.76, y: 0.083}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9b2edd60a57563e449b8c7c9feade650
+      internalID: 2078537748
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PossesedLeftDeath_5
+      rect:
+        serializedVersion: 2
+        x: 248
+        y: 5
+        width: 21
+        height: 12
+      alignment: 9
+      pivot: {x: 0.7619, y: 0.0833}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 415a03431f652c44ca62bac55b2a8e25
+      internalID: 585343372
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PossesedLeftDeath_6
+      rect:
+        serializedVersion: 2
+        x: 294
+        y: 5
+        width: 23
+        height: 12
+      alignment: 9
+      pivot: {x: 0.782, y: 0.084}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: eb7c30742eaa11a4f85a07d79c1de3ac
+      internalID: -1883107338
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PossesedLeftDeath_7
+      rect:
+        serializedVersion: 2
+        x: 344
+        y: 5
+        width: 21
+        height: 12
+      alignment: 9
+      pivot: {x: 0.763, y: 0.0833}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6c649734a0f6c5942ba54f035b9ef76a
+      internalID: 1571058811
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PossesedLeftDeath_8
+      rect:
+        serializedVersion: 2
+        x: 392
+        y: 5
+        width: 21
+        height: 12
+      alignment: 9
+      pivot: {x: 0.761, y: 0.085}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a775182da933cff4cb30e76646c6e752
+      internalID: -2100405056
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PossesedLeftDeath_9
+      rect:
+        serializedVersion: 2
+        x: 440
+        y: 5
+        width: 21
+        height: 12
+      alignment: 9
+      pivot: {x: 0.7628, y: 0.08333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 17efefdbe697cc846a3509b32b765894
+      internalID: -902849809
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      PossesedLeftDeath_0: -1746774141
+      PossesedLeftDeath_1: -1193053798
+      PossesedLeftDeath_10: -1851256013
+      PossesedLeftDeath_11: 48166190
+      PossesedLeftDeath_12: 799862147
+      PossesedLeftDeath_13: 132355764
+      PossesedLeftDeath_14: 325304304
+      PossesedLeftDeath_15: -526182002
+      PossesedLeftDeath_16: 1982553135
+      PossesedLeftDeath_17: 942059950
+      PossesedLeftDeath_18: 1389791777
+      PossesedLeftDeath_19: 766354549
+      PossesedLeftDeath_2: -600882087
+      PossesedLeftDeath_3: 1952102308
+      PossesedLeftDeath_4: 2078537748
+      PossesedLeftDeath_5: 585343372
+      PossesedLeftDeath_6: -1883107338
+      PossesedLeftDeath_7: 1571058811
+      PossesedLeftDeath_8: -2100405056
+      PossesedLeftDeath_9: -902849809
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

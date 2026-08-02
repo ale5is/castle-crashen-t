@@ -118,7 +118,7 @@ TextureImporter:
         width: 24
         height: 29
       alignment: 9
-      pivot: {x: 0.646, y: 0.0345}
+      pivot: {x: 0.626, y: 0.0345}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -139,7 +139,7 @@ TextureImporter:
         width: 26
         height: 29
       alignment: 9
-      pivot: {x: 0.5969, y: 0.0325}
+      pivot: {x: 0.615, y: -0.0338}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -160,7 +160,7 @@ TextureImporter:
         width: 24
         height: 29
       alignment: 9
-      pivot: {x: 0.6458, y: 0.0337}
+      pivot: {x: 0.6249, y: -0.069}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -181,7 +181,7 @@ TextureImporter:
         width: 26
         height: 29
       alignment: 9
-      pivot: {x: 0.5969, y: 0.035}
+      pivot: {x: 0.615, y: -0.103}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -209,6 +209,9 @@ TextureImporter:
       SkeletonWithSwordLefttHurt_2: 998275785
       SkeletonWithSwordLefttHurt_3: -638791818
       SkeletonWithSwordLefttHurt_4: 1150408933
+      SkeletonWithSwordLefttHurt_5: -706714312
+      SkeletonWithSwordLefttHurt_6: 590523096
+      SkeletonWithSwordLefttHurt_7: -1187137611
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

@@ -118,7 +118,7 @@ TextureImporter:
         width: 24
         height: 29
       alignment: 9
-      pivot: {x: 0.6445, y: 0.035}
+      pivot: {x: 0.625, y: 0.036}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -139,7 +139,7 @@ TextureImporter:
         width: 27
         height: 28
       alignment: 9
-      pivot: {x: 0.6829091, y: 0}
+      pivot: {x: 0.629, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -160,7 +160,7 @@ TextureImporter:
         width: 28
         height: 26
       alignment: 9
-      pivot: {x: 0.643, y: 0}
+      pivot: {x: 0.605, y: -0.115}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -181,7 +181,7 @@ TextureImporter:
         width: 24
         height: 29
       alignment: 9
-      pivot: {x: 0.6458003, y: 0}
+      pivot: {x: 0.625, y: 0.0337}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -202,7 +202,7 @@ TextureImporter:
         width: 21
         height: 28
       alignment: 9
-      pivot: {x: 0.66867137, y: 0}
+      pivot: {x: 0.619, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -223,7 +223,7 @@ TextureImporter:
         width: 21
         height: 26
       alignment: 9
-      pivot: {x: 0.6400001, y: 0}
+      pivot: {x: 0.6209, y: -0.1146}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -231,27 +231,6 @@ TextureImporter:
       bones: []
       spriteID: 65ba7e3bd3b32904da2968c0e2e9c0d1
       internalID: 1547512076
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: SkeletonWithSwordLefttRun_6
-      rect:
-        serializedVersion: 2
-        x: 261
-        y: 9
-        width: 7
-        height: 2
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 703a903cd4a60ce468b7fc92cecb5b9c
-      internalID: -1388859948
       vertices: []
       indices: 
       edges: []
@@ -269,11 +248,18 @@ TextureImporter:
     nameFileIdTable:
       SkeletonWithSwordLefttRun_0: 2058942604
       SkeletonWithSwordLefttRun_1: 1708299488
+      SkeletonWithSwordLefttRun_10: -501565990
+      SkeletonWithSwordLefttRun_11: 1168484837
+      SkeletonWithSwordLefttRun_12: -2030868702
+      SkeletonWithSwordLefttRun_13: 479153142
       SkeletonWithSwordLefttRun_2: 1620783576
       SkeletonWithSwordLefttRun_3: 2100264291
       SkeletonWithSwordLefttRun_4: -1282970304
       SkeletonWithSwordLefttRun_5: 1547512076
-      SkeletonWithSwordLefttRun_6: -1388859948
+      SkeletonWithSwordLefttRun_6: 1142422241
+      SkeletonWithSwordLefttRun_7: 1699491917
+      SkeletonWithSwordLefttRun_8: 1897377655
+      SkeletonWithSwordLefttRun_9: -94191881
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

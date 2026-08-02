@@ -1,0 +1,417 @@
+fileFormatVersion: 2
+guid: 045e8b5e835551e4d86e8517cdee3d1f
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: AncientSkeletonLeftAttack02_0
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 15
+        width: 48
+        height: 57
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0b10a6bd420296f48923e7652466f721
+      internalID: -1795087378
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AncientSkeletonLeftAttack02_1
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 8
+        width: 56
+        height: 65
+      alignment: 9
+      pivot: {x: 0.42735943, y: 0.10752348}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f125befa051c10743ba19810c6c4bfaa
+      internalID: 291299880
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AncientSkeletonLeftAttack02_2
+      rect:
+        serializedVersion: 2
+        x: 176
+        y: 0
+        width: 62
+        height: 74
+      alignment: 9
+      pivot: {x: 0.387, y: 0.201}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d633167cce4626e469046c307d25a8f3
+      internalID: 1882027036
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AncientSkeletonLeftAttack02_3
+      rect:
+        serializedVersion: 2
+        x: 243
+        y: 1
+        width: 71
+        height: 79
+      alignment: 9
+      pivot: {x: 0.5212, y: 0.178}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6c2633c8d7a9eeb4b89ee783ab4d4219
+      internalID: -436859498
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AncientSkeletonLeftAttack02_4
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 17
+        width: 62
+        height: 63
+      alignment: 9
+      pivot: {x: 0.38522488, y: -0.03310158}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c9acf9c208d878646bbdde6b985d7155
+      internalID: 1678377675
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AncientSkeletonLeftAttack02_5
+      rect:
+        serializedVersion: 2
+        x: 416
+        y: 17
+        width: 62
+        height: 63
+      alignment: 9
+      pivot: {x: 0.38772976, y: -0.035697814}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 37c7baf52aff08e4ba1e24e2468213dc
+      internalID: 961333494
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AncientSkeletonLeftAttack02_6
+      rect:
+        serializedVersion: 2
+        x: 483
+        y: 0
+        width: 71
+        height: 79
+      alignment: 9
+      pivot: {x: 0.5205663, y: 0.1914777}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c490bf04974f0e6448c237f754551df0
+      internalID: -892508956
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AncientSkeletonLeftAttack02_7
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 0
+        width: 62
+        height: 74
+      alignment: 9
+      pivot: {x: 0.38678962, y: 0.20302194}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1ed90a245c6bdbc439a6d03a91fac9aa
+      internalID: -984875962
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AncientSkeletonLeftAttack02_8
+      rect:
+        serializedVersion: 2
+        x: 656
+        y: 0
+        width: 62
+        height: 74
+      alignment: 9
+      pivot: {x: 0.38562208, y: 0.2045245}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 49add7ae93d65a2409979ff06aaacd22
+      internalID: 601202899
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AncientSkeletonLeftAttack02_9
+      rect:
+        serializedVersion: 2
+        x: 723
+        y: 1
+        width: 71
+        height: 79
+      alignment: 9
+      pivot: {x: 0.5233386, y: 0.17543453}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 43092961d5ebf154c8c29689cfbfca4d
+      internalID: 132063721
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AncientSkeletonLeftAttack02_10
+      rect:
+        serializedVersion: 2
+        x: 816
+        y: 17
+        width: 64
+        height: 57
+      alignment: 9
+      pivot: {x: 0.3757162, y: -0.035641186}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 747e06a75e1a29e44aa9d117b6ed8cdf
+      internalID: 97159985
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AncientSkeletonLeftAttack02_11
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 17
+        width: 63
+        height: 57
+      alignment: 9
+      pivot: {x: 0.3798208, y: -0.03472447}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c77b7c29a78903241b75949e4cbd0cee
+      internalID: 1026575239
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AncientSkeletonLeftAttack02_12
+      rect:
+        serializedVersion: 2
+        x: 976
+        y: 16
+        width: 61
+        height: 58
+      alignment: 9
+      pivot: {x: 0.3944432, y: -0.018658029}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b29a371745ba3fc449f274beaf29b238
+      internalID: 1419967957
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      AncientSkeletonLeftAttack02_0: -1795087378
+      AncientSkeletonLeftAttack02_1: 291299880
+      AncientSkeletonLeftAttack02_10: 97159985
+      AncientSkeletonLeftAttack02_11: 1026575239
+      AncientSkeletonLeftAttack02_12: 1419967957
+      AncientSkeletonLeftAttack02_13: -1145544263
+      AncientSkeletonLeftAttack02_14: -1078941751
+      AncientSkeletonLeftAttack02_15: 919499807
+      AncientSkeletonLeftAttack02_16: -1580127261
+      AncientSkeletonLeftAttack02_2: 1882027036
+      AncientSkeletonLeftAttack02_3: -436859498
+      AncientSkeletonLeftAttack02_4: 1678377675
+      AncientSkeletonLeftAttack02_5: 961333494
+      AncientSkeletonLeftAttack02_6: -892508956
+      AncientSkeletonLeftAttack02_7: -984875962
+      AncientSkeletonLeftAttack02_8: 601202899
+      AncientSkeletonLeftAttack02_9: 132063721
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

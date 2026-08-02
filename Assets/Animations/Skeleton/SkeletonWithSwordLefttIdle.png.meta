@@ -118,7 +118,7 @@ TextureImporter:
         width: 24
         height: 29
       alignment: 9
-      pivot: {x: 0.6458, y: 0}
+      pivot: {x: 0.626, y: 0.0349}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -139,7 +139,7 @@ TextureImporter:
         width: 24
         height: 29
       alignment: 9
-      pivot: {x: 0.645, y: 0}
+      pivot: {x: 0.625, y: 0.0337}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -160,7 +160,7 @@ TextureImporter:
         width: 24
         height: 28
       alignment: 9
-      pivot: {x: 0.645, y: 0}
+      pivot: {x: 0.626, y: 0.0357}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -181,7 +181,7 @@ TextureImporter:
         width: 24
         height: 28
       alignment: 9
-      pivot: {x: 0.645, y: 0}
+      pivot: {x: 0.624, y: 0.0357}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -202,7 +202,7 @@ TextureImporter:
         width: 27
         height: 27
       alignment: 9
-      pivot: {x: 0.6477, y: 0}
+      pivot: {x: 0.629, y: 0.0357}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -223,7 +223,7 @@ TextureImporter:
         width: 24
         height: 27
       alignment: 9
-      pivot: {x: 0.645, y: 0}
+      pivot: {x: 0.625, y: 0.0357}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -248,11 +248,17 @@ TextureImporter:
     nameFileIdTable:
       SkeletonWithSwordLefttIdle_0: -1413137486
       SkeletonWithSwordLefttIdle_1: -1469982422
+      SkeletonWithSwordLefttIdle_10: 2144897662
+      SkeletonWithSwordLefttIdle_11: -1471562828
+      SkeletonWithSwordLefttIdle_12: 526638774
       SkeletonWithSwordLefttIdle_2: -1014114317
       SkeletonWithSwordLefttIdle_3: -1159202733
       SkeletonWithSwordLefttIdle_4: -1811610526
       SkeletonWithSwordLefttIdle_5: 591669177
       SkeletonWithSwordLefttIdle_6: -736009447
+      SkeletonWithSwordLefttIdle_7: -1550319618
+      SkeletonWithSwordLefttIdle_8: 117655294
+      SkeletonWithSwordLefttIdle_9: -1196295090
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
