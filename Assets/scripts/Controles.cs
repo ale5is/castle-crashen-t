@@ -20,6 +20,12 @@ public class Controles : MonoBehaviour
     public float moveSpeed = 5f;
     public float jumpForce = 10f;
 
+    [Header("Limites de movimiento")]
+    public float limiteIzquierda = -10f;
+    public float limiteDerecha = 10f;
+    public float limiteAbajo = -3f;
+    public float limiteArriba = 3f;
+
     [Header("Vida")]
     public int vida = 5;
     public float invulnerableTime = 1.5f;
@@ -43,20 +49,21 @@ public class Controles : MonoBehaviour
 
     void Awake()
     {
-        if (!rb) rb = GetComponent<Rigidbody2D>();
-        if (!anim) anim = GetComponent<Animator>();
+        if (!rb)
+            rb = GetComponent<Rigidbody2D>();
+
+        if (!anim)
+            anim = GetComponent<Animator>();
 
         if (armaCollider)
             armaCollider.enabled = false;
 
-        // inicializar slider
         if (vidaSlider)
         {
             vidaSlider.maxValue = vida;
             vidaSlider.value = vida;
         }
 
-        // canvas muerte desactivado al inicio
         if (canvasMuerte)
             canvasMuerte.SetActive(false);
     }
@@ -80,17 +87,16 @@ public class Controles : MonoBehaviour
         Move();
     }
 
-    // =========================
-    // INPUT
-    // =========================
-
     void InputMove()
     {
         inputX = Input.GetAxisRaw("Horizontal");
         inputY = Input.GetAxisRaw("Vertical");
 
         if (inputX != 0)
-            transform.localScale = new Vector3(inputX > 0 ? -1 : 1, 1, 1);
+        {
+            transform.localScale =
+                new Vector3(inputX > 0 ? -1 : 1, 1, 1);
+        }
     }
 
     void InputJump()
@@ -105,10 +111,6 @@ public class Controles : MonoBehaviour
             atacar = true;
     }
 
-    // =========================
-    // MOVIMIENTO
-    // =========================
-
     void Move()
     {
         if (dañado)
@@ -117,14 +119,41 @@ public class Controles : MonoBehaviour
             return;
         }
 
+        Vector2 movimiento;
+
         if (saltar)
         {
-            rb.velocity = new Vector2(inputX * moveSpeed, rb.velocity.y);
+            movimiento = new Vector2(
+                inputX * moveSpeed,
+                rb.velocity.y
+            );
         }
         else
         {
-            rb.velocity = new Vector2(inputX * moveSpeed, inputY * moveSpeed);
+            movimiento = new Vector2(
+                inputX * moveSpeed,
+                inputY * moveSpeed
+            );
         }
+
+        rb.velocity = movimiento;
+
+
+        Vector3 posicion = transform.position;
+
+        posicion.x = Mathf.Clamp(
+            posicion.x,
+            limiteIzquierda,
+            limiteDerecha
+        );
+
+        posicion.y = Mathf.Clamp(
+            posicion.y,
+            limiteAbajo,
+            limiteArriba
+        );
+
+        transform.position = posicion;
     }
 
     void Jump()
@@ -135,14 +164,16 @@ public class Controles : MonoBehaviour
         Psalto.isTrigger = false;
         rb.gravityScale = 2;
 
-        rb.velocity = new Vector2(rb.velocity.x, 0);
+        rb.velocity = new Vector2(
+            rb.velocity.x,
+            0
+        );
 
-        rb.AddForce(Vector2.up * jumpForce, ForceMode2D.Impulse);
+        rb.AddForce(
+            Vector2.up * jumpForce,
+            ForceMode2D.Impulse
+        );
     }
-
-    // =========================
-    // RECIBIR DAÑO
-    // =========================
 
     void OnTriggerEnter2D(Collider2D col)
     {
@@ -152,52 +183,42 @@ public class Controles : MonoBehaviour
         }
     }
 
-    void RecibirDaño(int daño)
+    public void RecibirDaño(int daño)
     {
-        if (invulTimer > 0) return;
+        if (invulTimer > 0)
+            return;
 
         vida -= daño;
+
         invulTimer = invulnerableTime;
 
         dañado = true;
 
-        // actualizar barra
         if (vidaSlider)
             vidaSlider.value = vida;
 
         Invoke(nameof(FinDaño), 1f);
 
         if (vida <= 0)
-        {
             Morir();
-        }
     }
 
     void Morir()
     {
         Debug.Log("Jugador muerto");
 
-        // activar canvas de muerte
         if (canvasMuerte)
             canvasMuerte.SetActive(true);
 
-        // detener jugador
         rb.velocity = Vector2.zero;
+
         this.enabled = false;
     }
-
-    // =========================
-    // FIN DAÑO
-    // =========================
 
     public void FinDaño()
     {
         dañado = false;
     }
-
-    // =========================
-    // COLISIONES
-    // =========================
 
     void OnCollisionEnter2D(Collision2D col)
     {
@@ -207,27 +228,22 @@ public class Controles : MonoBehaviour
             saltar = false;
 
             rb.gravityScale = 0;
+
             Psalto.isTrigger = true;
         }
     }
 
-    // =========================
-    // ANIMACIONES
-    // =========================
-
     void Animate()
     {
-        caminar = Mathf.Abs(inputX) > 0 || Mathf.Abs(inputY) > 0;
+        caminar =
+            Mathf.Abs(inputX) > 0 ||
+            Mathf.Abs(inputY) > 0;
 
         anim.SetBool("caminar", caminar);
         anim.SetBool("atacar", atacar);
         anim.SetBool("saltar", saltar);
         anim.SetBool("dañado", dañado);
     }
-
-    // =========================
-    // ATAQUE
-    // =========================
 
     public void offAttack()
     {

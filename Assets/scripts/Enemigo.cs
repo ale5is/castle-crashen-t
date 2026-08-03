@@ -1,222 +1,366 @@
 using UnityEngine;
-using UnityEngine.SceneManagement;
-using UnityEngine.UI;
 
 public class Enemigo : MonoBehaviour
 {
-    [Header("Refs")]
-    public Rigidbody2D rb;
+    [Header("Componentes")]
     public Animator anim;
-    public Transform player;
+    public Rigidbody2D rb;
 
-    [Header("UI Vida")]
-    public Slider vidaSlider;
+    [Header("Jugador")]
+    public Transform jugador;
+    public float radioDeteccion = 8f;
+    public float distanciaAtaque = 1.5f;
+    public float velocidad = 3f;
+
+    [Header("Rodear jugador")]
+    public float velocidadRodear = 1f;
+
+    [Header("Limites de altura")]
+    public float limiteArriba = 3f;
+    public float limiteAbajo = -3f;
 
     [Header("Hitbox ataque")]
     public Collider2D armaCollider;
 
-    [Header("Stats")]
-    public float moveSpeed = 3f;
-    public float attackDistance = 1.2f;
-    public float followDistance = 8f;
-    public float stopDeadzone = 0.05f;
+    [Header("Ataque")]
+    public float tiempoEntreAtaques = 1.5f;
+    public float tiempoAnimAtaque = 0.8f;
 
-    [Header("Attack")]
-    public float attackCooldown = 1.5f;
-    public float attackHeightTolerance = 0.3f;
+    [Header("Daño recibido")]
+    public float tiempoAnimDaño = 0.3f;
+
+    [Header("Muerte")]
+    public float tiempoAnimMuerte = 1f;
+
+    [Header("Tiempo extra después de animaciones")]
+    public float tiempoExtra = 0.2f;
+
+    float timerAtaque;
+    float timerAnim;
+    float timerBloqueo;
+    float timerMuerte;
 
     [Header("Vida")]
     public int vidaMax = 5;
     public int vida;
 
-    [Header("Daño")]
-    public float invulnerableTime = 0.5f;
+    [Header("Estados")]
+    public bool caminar;
+    public bool atacar;
+    public bool dañado;
+    public bool muerto;
 
-    [Header("Escena al morir")]
-    public string escenaACargar = "final";
+    [Header("Invulnerabilidad")]
+    public float tiempoInvulnerable = 0.5f;
 
     float invulnerableTimer;
-    float attackTimer;
 
-    float inputX;
-    float inputY;
+    Vector3 escalaOriginal;
 
-    public bool atacar;
-    bool caminar;
-    bool dañado;
-    public bool muerto;
 
     void Awake()
     {
-        if (!rb) rb = GetComponent<Rigidbody2D>();
-        if (!anim) anim = GetComponent<Animator>();
+        if (!anim)
+            anim = GetComponent<Animator>();
+
+        if (!rb)
+            rb = GetComponent<Rigidbody2D>();
 
         vida = vidaMax;
+
+        escalaOriginal = transform.localScale;
 
         if (armaCollider)
             armaCollider.enabled = false;
 
-        // configurar slider
-        if (vidaSlider)
+
+        if (!jugador)
         {
-            vidaSlider.maxValue = vidaMax;
-            vidaSlider.value = vida;
+            GameObject p = GameObject.FindGameObjectWithTag("Player");
+
+            if (p)
+                jugador = p.transform;
+        }
+
+
+        if (GestionarEnemigos.instancia)
+            GestionarEnemigos.instancia.Registrar(this);
+    }
+
+
+    void OnDestroy()
+    {
+        if (GestionarEnemigos.instancia)
+        {
+            GestionarEnemigos.instancia.Eliminar(this);
         }
     }
+
 
     void Update()
     {
-        if (!player || muerto) { anim.SetBool("muerto", muerto); }
-
-        attackTimer -= Time.deltaTime;
         invulnerableTimer -= Time.deltaTime;
 
-        AIBehaviour();
-        Animate();
-        
-    }
 
-    void FixedUpdate()
-    {
-        Move();
-    }
+        if (timerAtaque > 0)
+            timerAtaque -= Time.deltaTime;
 
-    void AIBehaviour()
-    {
-        if (atacar || dañado) return;
 
-        Vector2 dir = player.position - transform.position;
-        float distance = dir.magnitude;
-
-        float heightDiff = player.position.y - transform.position.y;
-
-        if (distance <= stopDeadzone)
+        if (muerto)
         {
-            inputX = 0;
-            inputY = 0;
-            return;
-        }
+            timerMuerte -= Time.deltaTime;
 
-        dir.Normalize();
+            rb.velocity = Vector2.zero;
 
-        // ATAQUE
-        if (distance <= attackDistance && Mathf.Abs(heightDiff) <= attackHeightTolerance)
-        {
-            inputX = 0;
-            inputY = 0;
+            ActualizarAnimaciones();
 
-            if (attackTimer <= 0)
-            {
-                atacar = true;
-                attackTimer = attackCooldown;
-            }
+
+            if (timerMuerte <= 0)
+                Destroy(gameObject);
+
 
             return;
         }
 
-        // SEGUIR
-        if (distance <= followDistance)
+
+        if (timerAnim > 0)
         {
-            if (Mathf.Abs(heightDiff) > attackHeightTolerance)
+            timerAnim -= Time.deltaTime;
+
+
+            if (timerAnim <= 0)
             {
-                inputX = 0;
-                inputY = Mathf.Sign(heightDiff);
+                atacar = false;
+                dañado = false;
+
+                timerBloqueo = tiempoExtra;
+
+
+                if (GestionarEnemigos.instancia)
+                    GestionarEnemigos.instancia.SiguienteTurno();
             }
-            else
+        }
+
+
+
+        if (timerBloqueo > 0)
+        {
+            timerBloqueo -= Time.deltaTime;
+
+            caminar = false;
+
+            rb.velocity = Vector2.zero;
+
+            ActualizarAnimaciones();
+
+            return;
+        }
+
+
+
+        if (!atacar && !dañado)
+            IA();
+
+
+        LimitarAltura();
+
+
+        ActualizarAnimaciones();
+    }
+
+
+
+    void IA()
+    {
+        if (!jugador)
+            return;
+
+
+        float distancia =
+            Vector2.Distance(
+                transform.position,
+                jugador.position
+            );
+
+
+        if (distancia > radioDeteccion)
+        {
+            caminar = false;
+
+            rb.velocity = Vector2.zero;
+
+            return;
+        }
+
+
+        Vector2 direccion =
+            (jugador.position - transform.position).normalized;
+
+
+
+        if (distancia <= distanciaAtaque)
+        {
+            rb.velocity = Vector2.zero;
+
+            caminar = false;
+
+
+            if (GestionarEnemigos.instancia.PuedeAtacar(this))
             {
-                inputY = 0;
-                inputX = Mathf.Sign(player.position.x - transform.position.x);
+                if (timerAtaque <= 0)
+                {
+                    MirarJugador();
+
+                    atacar = true;
+
+                    timerAnim = tiempoAnimAtaque;
+
+                    timerAtaque = tiempoEntreAtaques;
+                }
             }
 
-            if (inputX != 0)
-            {
-                float scaleX = inputX > 0 ? -0.5f : 0.5f;
-                transform.localScale = new Vector3(scaleX, 0.5f, 0.5f);
-            }
+
+            return;
+        }
+
+
+
+        if (GestionarEnemigos.instancia.PuedeAtacar(this))
+        {
+            rb.velocity =
+                direccion * velocidad;
         }
         else
         {
-            inputX = 0;
-            inputY = 0;
+            Vector2 rodear =
+                new Vector2(
+                    -direccion.y,
+                    direccion.x
+                );
+
+
+            rb.velocity =
+                rodear * velocidadRodear;
         }
+
+
+
+        caminar = rb.velocity != Vector2.zero;
+
+
+        if (direccion.x != 0)
+            MirarDireccion(direccion.x);
     }
 
-    void Move()
+
+
+    void LimitarAltura()
     {
-        if (atacar || dañado || muerto)
-        {
-            rb.velocity = Vector2.zero;
+        Vector3 posicion = transform.position;
+
+
+        if (posicion.y > limiteArriba)
+            posicion.y = limiteArriba;
+
+
+        if (posicion.y < limiteAbajo)
+            posicion.y = limiteAbajo;
+
+
+        transform.position = posicion;
+    }
+
+
+
+
+    void MirarJugador()
+    {
+        if (!jugador)
             return;
-        }
 
-        rb.velocity = new Vector2(inputX, inputY) * moveSpeed;
+
+        float dir =
+            jugador.position.x -
+            transform.position.x;
+
+
+        if (dir != 0)
+            MirarDireccion(dir);
     }
 
-    void Animate()
-    {
-        caminar = Mathf.Abs(inputX) > 0.01f || Mathf.Abs(inputY) > 0.01f;
 
+
+
+    void MirarDireccion(float direccion)
+    {
+        Vector3 escala = escalaOriginal;
+
+
+        escala.x =
+            Mathf.Abs(escalaOriginal.x) *
+            (direccion > 0 ? -1 : 1);
+
+
+        transform.localScale = escala;
+    }
+
+
+
+
+    void ActualizarAnimaciones()
+    {
         anim.SetBool("caminar", caminar);
+
         anim.SetBool("atacar", atacar);
+
         anim.SetBool("daño", dañado);
-        
+
+        anim.SetBool("muerto", muerto);
     }
 
-    // =========================
-    // RECIBIR DAÑO
-    // =========================
 
-    void OnTriggerEnter2D(Collider2D col)
-    {
-        if (col.CompareTag("arma") && invulnerableTimer <= 0)
-        {
-            RecibirDaño(1);
-        }
-    }
 
-    void RecibirDaño(int daño)
+
+    public void RecibirDaño(int daño)
     {
+        if (muerto || invulnerableTimer > 0)
+            return;
+
+
         vida -= daño;
 
-        // actualizar slider
-        if (vidaSlider)
-            vidaSlider.value = vida;
+
+        invulnerableTimer =
+            tiempoInvulnerable;
+
 
         atacar = false;
 
-        inputX = 0;
-        inputY = 0;
+        caminar = false;
 
-        dañado = true;
-        invulnerableTimer = invulnerableTime;
 
-        attackTimer = 0;
+        rb.velocity = Vector2.zero;
+
+
 
         if (vida <= 0)
         {
-            dañado = true;
+            vida = 0;
+
             muerto = true;
+
+            timerMuerte = tiempoAnimMuerte;
+        }
+        else
+        {
+            dañado = true;
+
+            timerAnim = tiempoAnimDaño;
         }
     }
 
-    // =========================
-    // EVENTOS DE ANIMACION
-    // =========================
 
-    public void FinDaño()
-    {
-        dañado = false;
-    }
 
-    public void offAttack()
-    {
-        atacar = false;
-        DisableHitbox();
-    }
-
-    // =========================
-    // HITBOX ATAQUE
-    // =========================
 
     public void EnableHitbox()
     {
@@ -224,18 +368,43 @@ public class Enemigo : MonoBehaviour
             armaCollider.enabled = true;
     }
 
+
+
     public void DisableHitbox()
     {
         if (armaCollider)
             armaCollider.enabled = false;
     }
 
-    // =========================
-    // MUERTE
-    // =========================
 
-    public void Morir()
+
+
+    void OnTriggerEnter2D(Collider2D col)
     {
-        SceneManager.LoadScene(escenaACargar);
+        if (col.CompareTag("arma"))
+        {
+            RecibirDaño(1);
+        }
+    }
+
+
+
+
+    void OnDrawGizmosSelected()
+    {
+        Gizmos.color = Color.yellow;
+
+        Gizmos.DrawWireSphere(
+            transform.position,
+            radioDeteccion
+        );
+
+
+        Gizmos.color = Color.red;
+
+        Gizmos.DrawWireSphere(
+            transform.position,
+            distanciaAtaque
+        );
     }
 }
