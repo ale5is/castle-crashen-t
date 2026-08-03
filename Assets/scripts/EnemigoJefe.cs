@@ -31,6 +31,8 @@ public class EnemigoJefe : MonoBehaviour
 
     [Header("Muerte")]
     public float tiempoAnimMuerte = 1f;
+    [Header("Al morir")]
+    public GameObject objetoActivar;
 
     [Header("Bloqueo")]
     public float tiempoExtra = 0.2f;
@@ -59,6 +61,9 @@ public class EnemigoJefe : MonoBehaviour
 
     void Awake()
     {
+        if (objetoActivar)
+            objetoActivar.SetActive(false);
+
         if (!anim)
             anim = GetComponent<Animator>();
 
@@ -234,6 +239,9 @@ public class EnemigoJefe : MonoBehaviour
             vida = 0;
             muerto = true;
             timerMuerte = tiempoAnimMuerte;
+            if (objetoActivar)
+                objetoActivar.SetActive(true);
+
         }
         else
         {
@@ -267,8 +275,29 @@ public class EnemigoJefe : MonoBehaviour
 
     void OnTriggerEnter2D(Collider2D col)
     {
-        if (col.CompareTag("arma"))
+        if (!col.CompareTag("arma"))
+            return;
+
+
+        Controles jugadorScript =
+            col.GetComponentInParent<Controles>();
+
+
+        if (jugadorScript == null)
+        {
+            Debug.LogWarning("No se encontró el script Controles en el arma");
             RecibirDaño(1);
+            return;
+        }
+
+
+        int daño = jugadorScript.ObtenerDaño();
+
+
+        Debug.Log("Enemigo recibió daño: " + daño);
+
+
+        RecibirDaño(daño);
     }
 
     void OnDrawGizmosSelected()

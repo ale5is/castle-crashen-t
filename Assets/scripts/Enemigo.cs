@@ -5,7 +5,8 @@ public class Enemigo : MonoBehaviour
     [Header("Componentes")]
     public Animator anim;
     public Rigidbody2D rb;
-
+    [Header("Sprite")]
+    public SpriteRenderer spriteRenderer;
     [Header("Jugador")]
     public Transform jugador;
     public float radioDeteccion = 8f;
@@ -18,6 +19,13 @@ public class Enemigo : MonoBehaviour
     [Header("Limites de altura")]
     public float limiteArriba = 3f;
     public float limiteAbajo = -3f;
+
+    [Header("Drops aleatorios")]
+    public GameObject[] objetosDrop;
+    public int cantidadDrop = 1;
+    [Range(0, 100)]
+    public float probabilidadDrop = 100f;
+    public Transform puntoDrop;
 
     [Header("Hitbox ataque")]
     public Collider2D armaCollider;
@@ -32,7 +40,7 @@ public class Enemigo : MonoBehaviour
     [Header("Muerte")]
     public float tiempoAnimMuerte = 1f;
 
-    [Header("Tiempo extra después de animaciones")]
+    [Header("Tiempo extra")]
     public float tiempoExtra = 0.2f;
 
     float timerAtaque;
@@ -67,12 +75,10 @@ public class Enemigo : MonoBehaviour
             rb = GetComponent<Rigidbody2D>();
 
         vida = vidaMax;
-
         escalaOriginal = transform.localScale;
 
         if (armaCollider)
             armaCollider.enabled = false;
-
 
         if (!jugador)
         {
@@ -82,7 +88,6 @@ public class Enemigo : MonoBehaviour
                 jugador = p.transform;
         }
 
-
         if (GestionarEnemigos.instancia)
             GestionarEnemigos.instancia.Registrar(this);
     }
@@ -91,16 +96,13 @@ public class Enemigo : MonoBehaviour
     void OnDestroy()
     {
         if (GestionarEnemigos.instancia)
-        {
             GestionarEnemigos.instancia.Eliminar(this);
-        }
     }
 
 
     void Update()
     {
         invulnerableTimer -= Time.deltaTime;
-
 
         if (timerAtaque > 0)
             timerAtaque -= Time.deltaTime;
@@ -109,15 +111,12 @@ public class Enemigo : MonoBehaviour
         if (muerto)
         {
             timerMuerte -= Time.deltaTime;
-
             rb.velocity = Vector2.zero;
 
             ActualizarAnimaciones();
 
-
             if (timerMuerte <= 0)
                 Destroy(gameObject);
-
 
             return;
         }
@@ -127,14 +126,11 @@ public class Enemigo : MonoBehaviour
         {
             timerAnim -= Time.deltaTime;
 
-
             if (timerAnim <= 0)
             {
                 atacar = false;
                 dañado = false;
-
                 timerBloqueo = tiempoExtra;
-
 
                 if (GestionarEnemigos.instancia)
                     GestionarEnemigos.instancia.SiguienteTurno();
@@ -142,32 +138,25 @@ public class Enemigo : MonoBehaviour
         }
 
 
-
         if (timerBloqueo > 0)
         {
             timerBloqueo -= Time.deltaTime;
 
             caminar = false;
-
             rb.velocity = Vector2.zero;
 
             ActualizarAnimaciones();
-
             return;
         }
-
 
 
         if (!atacar && !dañado)
             IA();
 
-
         LimitarAltura();
-
 
         ActualizarAnimaciones();
     }
-
 
 
     void IA()
@@ -175,20 +164,16 @@ public class Enemigo : MonoBehaviour
         if (!jugador)
             return;
 
-
-        float distancia =
-            Vector2.Distance(
-                transform.position,
-                jugador.position
-            );
+        float distancia = Vector2.Distance(
+            transform.position,
+            jugador.position
+        );
 
 
         if (distancia > radioDeteccion)
         {
             caminar = false;
-
             rb.velocity = Vector2.zero;
-
             return;
         }
 
@@ -197,11 +182,9 @@ public class Enemigo : MonoBehaviour
             (jugador.position - transform.position).normalized;
 
 
-
         if (distancia <= distanciaAtaque)
         {
             rb.velocity = Vector2.zero;
-
             caminar = false;
 
 
@@ -212,37 +195,28 @@ public class Enemigo : MonoBehaviour
                     MirarJugador();
 
                     atacar = true;
-
                     timerAnim = tiempoAnimAtaque;
-
                     timerAtaque = tiempoEntreAtaques;
                 }
             }
-
 
             return;
         }
 
 
-
         if (GestionarEnemigos.instancia.PuedeAtacar(this))
         {
-            rb.velocity =
-                direccion * velocidad;
+            rb.velocity = direccion * velocidad;
         }
         else
         {
-            Vector2 rodear =
-                new Vector2(
-                    -direccion.y,
-                    direccion.x
-                );
+            Vector2 rodear = new Vector2(
+                -direccion.y,
+                direccion.x
+            );
 
-
-            rb.velocity =
-                rodear * velocidadRodear;
+            rb.velocity = rodear * velocidadRodear;
         }
-
 
 
         caminar = rb.velocity != Vector2.zero;
@@ -253,24 +227,18 @@ public class Enemigo : MonoBehaviour
     }
 
 
-
     void LimitarAltura()
     {
         Vector3 posicion = transform.position;
 
-
-        if (posicion.y > limiteArriba)
-            posicion.y = limiteArriba;
-
-
-        if (posicion.y < limiteAbajo)
-            posicion.y = limiteAbajo;
-
+        posicion.y = Mathf.Clamp(
+            posicion.y,
+            limiteAbajo,
+            limiteArriba
+        );
 
         transform.position = posicion;
     }
-
-
 
 
     void MirarJugador()
@@ -278,47 +246,32 @@ public class Enemigo : MonoBehaviour
         if (!jugador)
             return;
 
-
-        float dir =
-            jugador.position.x -
-            transform.position.x;
-
+        float dir = jugador.position.x - transform.position.x;
 
         if (dir != 0)
             MirarDireccion(dir);
     }
 
 
-
-
     void MirarDireccion(float direccion)
     {
         Vector3 escala = escalaOriginal;
-
 
         escala.x =
             Mathf.Abs(escalaOriginal.x) *
             (direccion > 0 ? -1 : 1);
 
-
         transform.localScale = escala;
     }
-
-
 
 
     void ActualizarAnimaciones()
     {
         anim.SetBool("caminar", caminar);
-
         anim.SetBool("atacar", atacar);
-
         anim.SetBool("daño", dañado);
-
         anim.SetBool("muerto", muerto);
     }
-
-
 
 
     public void RecibirDaño(int daño)
@@ -326,40 +279,69 @@ public class Enemigo : MonoBehaviour
         if (muerto || invulnerableTimer > 0)
             return;
 
-
         vida -= daño;
 
-
-        invulnerableTimer =
-            tiempoInvulnerable;
-
+        invulnerableTimer = tiempoInvulnerable;
 
         atacar = false;
-
         caminar = false;
 
-
         rb.velocity = Vector2.zero;
-
 
 
         if (vida <= 0)
         {
             vida = 0;
-
             muerto = true;
-
             timerMuerte = tiempoAnimMuerte;
+
+            SpawnearDrop();
         }
         else
         {
             dañado = true;
-
             timerAnim = tiempoAnimDaño;
         }
     }
 
 
+    void SpawnearDrop()
+    {
+        if (objetosDrop == null || objetosDrop.Length == 0)
+            return;
+
+
+        if (Random.Range(0f, 100f) > probabilidadDrop)
+            return;
+
+
+        Vector3 posicion = transform.position;
+
+
+        if (puntoDrop)
+            posicion = puntoDrop.position;
+
+
+        for (int i = 0; i < cantidadDrop; i++)
+        {
+            int indice = Random.Range(
+                0,
+                objetosDrop.Length
+            );
+
+            Instantiate(
+                objetosDrop[indice],
+                posicion,
+                Quaternion.identity
+            );
+        }
+    }
+
+
+    public int ObtenerDaño()
+    {
+        return 1;
+    }
 
 
     public void EnableHitbox()
@@ -369,7 +351,6 @@ public class Enemigo : MonoBehaviour
     }
 
 
-
     public void DisableHitbox()
     {
         if (armaCollider)
@@ -377,17 +358,21 @@ public class Enemigo : MonoBehaviour
     }
 
 
-
-
     void OnTriggerEnter2D(Collider2D col)
     {
-        if (col.CompareTag("arma"))
-        {
+        if (!col.CompareTag("arma"))
+            return;
+
+
+        Controles jugadorScript =
+            col.GetComponentInParent<Controles>();
+
+
+        if (jugadorScript)
+            RecibirDaño(jugadorScript.ObtenerDaño());
+        else
             RecibirDaño(1);
-        }
     }
-
-
 
 
     void OnDrawGizmosSelected()

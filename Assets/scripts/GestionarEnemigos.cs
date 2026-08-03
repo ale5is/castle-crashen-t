@@ -14,11 +14,23 @@ public class GestionarEnemigos : MonoBehaviour
         instancia = this;
     }
 
+    void Start()
+    {
+        Enemigo[] lista = FindObjectsByType<Enemigo>(FindObjectsSortMode.None);
+
+        foreach (Enemigo enemigo in lista)
+            Registrar(enemigo);
+    }
+
     public void Registrar(Enemigo enemigo)
     {
+        if (!enemigo)
+            return;
+
         if (!enemigos.Contains(enemigo))
         {
             enemigos.Add(enemigo);
+            ActualizarOrdenSprites();
         }
     }
 
@@ -29,15 +41,15 @@ public class GestionarEnemigos : MonoBehaviour
         enemigos.Remove(enemigo);
 
         if (posicion != -1 && posicion <= turnoActual)
-        {
             turnoActual--;
-        }
 
         if (turnoActual < 0)
             turnoActual = 0;
 
         if (turnoActual >= enemigos.Count)
             turnoActual = 0;
+
+        ActualizarOrdenSprites();
     }
 
     public bool PuedeAtacar(Enemigo enemigo)
@@ -64,6 +76,20 @@ public class GestionarEnemigos : MonoBehaviour
 
         if (turnoActual >= enemigos.Count)
             turnoActual = 0;
+
+        ActualizarOrdenSprites();
+    }
+
+    void ActualizarOrdenSprites()
+    {
+        for (int i = 0; i < enemigos.Count; i++)
+        {
+            if (enemigos[i] && enemigos[i].spriteRenderer)
+            {
+                enemigos[i].spriteRenderer.sortingOrder =
+                    (i == turnoActual) ? 2 : 1;
+            }
+        }
     }
 
     void LimpiarMuertos()
@@ -72,5 +98,7 @@ public class GestionarEnemigos : MonoBehaviour
 
         if (turnoActual >= enemigos.Count)
             turnoActual = 0;
+
+        ActualizarOrdenSprites();
     }
 }

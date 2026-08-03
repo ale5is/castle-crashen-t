@@ -14,4 +14,7 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/final.unity
     guid: 946d0642e5e470145b744906d798541b
+  - enabled: 1
+    path: Assets/Scenes/Jefe.unity
+    guid: 7be91bc4466e86547a1026670af148e1
   m_configObjects: {}
